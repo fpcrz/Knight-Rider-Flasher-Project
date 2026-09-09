@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "cse-3341-fall-2026"
+assignment: "lab-01-knight-rider-flasher"
+owner:
+  username: "fpcrz10"
+  id: 178838623
+  accepted_at: "2026-09-09T21:02:43Z"
+source:
+  owner: "CSE3341-002-Assignments"
+  owner_id: 316765551
+  repo: "CSE3341-Lab01-KnightRiderFlasher"
+  branch: "main"
