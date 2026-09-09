@@ -2,11 +2,11 @@
 
 **To-Do**
 
-Name:
+Name: Fredy Pena-Cruz
 
-Student ID:
+Student ID: 1001937827
 
-Date:
+Date: 9/9/2026
 
 # CSE 3341/5357 — Lab Assignment 1
 
