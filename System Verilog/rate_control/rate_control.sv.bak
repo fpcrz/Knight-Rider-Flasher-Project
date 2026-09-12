@@ -1,0 +1,27 @@
+module rate_control
+
+(
+	input logic clk,
+	input logic key,
+	output logic [2:0] state, nextstate
+);
+
+
+	parameter S0 = 2'b00, S1 = 2'b01, S2 = 2'b10, S3 = 2'b11;
+	logic key_sync_0 = 1'b1;
+	logic key_sync_1 = 1'b1;
+	
+	always_ff@(posedge clk)begin
+	
+		if(key) state <= S0;
+		
+		case(state)
+			S0: begin nextstate = S1; else nextstate = S0; end
+			S1: begin nextate = S2; else nextstate = S1; end
+			S2: begin nextstate = S3; else nextstate = S2; end
+			S3: begin nextstate = S0; else nextstate = S3; end
+		endcase
+	
+	end
+	
+endmodule
