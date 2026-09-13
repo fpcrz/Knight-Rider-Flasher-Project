@@ -8,10 +8,10 @@ module reverse_logic
 
 	always_ff @(posedge clk) begin
 		if(enable)begin
-			if(count == 4'd8 && count_up)begin
+			if(count >= 4'd9 && count_up)begin
 				count_up <= 1'b0;
 			end
-			else if(count == 4'd1 && !count_up)begin
+			else if(count <= 4'd0 && !count_up)begin
 				count_up <= 1'b1;
 			end
 		end

@@ -17,7 +17,7 @@
 // PROGRAM "Quartus Prime"
 // VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
 
-// DATE "09/13/2026 14:40:24"
+// DATE "09/13/2026 18:01:59"
 
 // 
 // Device: Altera 10M50DAF484C7G Package FBGA484
@@ -40,13 +40,13 @@ input 	[3:0] count;
 output 	count_up;
 
 // Design Ports Information
-// count_up	=>  Location: PIN_A4,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// count[0]	=>  Location: PIN_D8,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// enable	=>  Location: PIN_D7,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// count[1]	=>  Location: PIN_C6,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// count[2]	=>  Location: PIN_E9,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// count[3]	=>  Location: PIN_D10,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// clk	=>  Location: PIN_D9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// count_up	=>  Location: PIN_E8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// enable	=>  Location: PIN_A2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// count[3]	=>  Location: PIN_A3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// count[0]	=>  Location: PIN_B5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// count[1]	=>  Location: PIN_B4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// count[2]	=>  Location: PIN_B3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// clk	=>  Location: PIN_D5,	 I/O Standard: 2.5 V,	 Current Strength: Default
 
 
 wire gnd;
@@ -66,11 +66,11 @@ wire \~QUARTUS_CREATED_ADC1~~eoc ;
 wire \~QUARTUS_CREATED_ADC2~~eoc ;
 wire \count_up~output_o ;
 wire \clk~input_o ;
-wire \count[0]~input_o ;
 wire \count[1]~input_o ;
 wire \count[2]~input_o ;
-wire \enable~input_o ;
+wire \count[0]~input_o ;
 wire \count_up~0_combout ;
+wire \enable~input_o ;
 wire \count[3]~input_o ;
 wire \count_up~1_combout ;
 wire \count_up~reg0_q ;
@@ -81,7 +81,7 @@ hard_block auto_generated_inst(
 	.devclrn(devclrn),
 	.devoe(devoe));
 
-// Location: LCCOMB_X44_Y52_N4
+// Location: LCCOMB_X44_Y42_N12
 fiftyfivenm_lcell_comb \~QUARTUS_CREATED_GND~I (
 // Equation(s):
 // \~QUARTUS_CREATED_GND~I_combout  = GND
@@ -98,7 +98,7 @@ defparam \~QUARTUS_CREATED_GND~I .lut_mask = 16'h0000;
 defparam \~QUARTUS_CREATED_GND~I .sum_lutc_input = "datac";
 // synopsys translate_on
 
-// Location: IOOBUF_X31_Y39_N23
+// Location: IOOBUF_X24_Y39_N9
 fiftyfivenm_io_obuf \count_up~output (
 	.i(\count_up~reg0_q ),
 	.oe(vcc),
@@ -111,7 +111,7 @@ defparam \count_up~output .bus_hold = "false";
 defparam \count_up~output .open_drain_output = "false";
 // synopsys translate_on
 
-// Location: IOIBUF_X31_Y39_N8
+// Location: IOIBUF_X24_Y39_N29
 fiftyfivenm_io_ibuf \clk~input (
 	.i(clk),
 	.ibar(gnd),
@@ -123,19 +123,7 @@ defparam \clk~input .listen_to_nsleep_signal = "false";
 defparam \clk~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X31_Y39_N1
-fiftyfivenm_io_ibuf \count[0]~input (
-	.i(count[0]),
-	.ibar(gnd),
-	.nsleep(vcc),
-	.o(\count[0]~input_o ));
-// synopsys translate_off
-defparam \count[0]~input .bus_hold = "false";
-defparam \count[0]~input .listen_to_nsleep_signal = "false";
-defparam \count[0]~input .simulate_z_as = "z";
-// synopsys translate_on
-
-// Location: IOIBUF_X29_Y39_N8
+// Location: IOIBUF_X26_Y39_N22
 fiftyfivenm_io_ibuf \count[1]~input (
 	.i(count[1]),
 	.ibar(gnd),
@@ -147,7 +135,7 @@ defparam \count[1]~input .listen_to_nsleep_signal = "false";
 defparam \count[1]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X29_Y39_N1
+// Location: IOIBUF_X26_Y39_N15
 fiftyfivenm_io_ibuf \count[2]~input (
 	.i(count[2]),
 	.ibar(gnd),
@@ -159,7 +147,36 @@ defparam \count[2]~input .listen_to_nsleep_signal = "false";
 defparam \count[2]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: IOIBUF_X29_Y39_N15
+// Location: IOIBUF_X26_Y39_N29
+fiftyfivenm_io_ibuf \count[0]~input (
+	.i(count[0]),
+	.ibar(gnd),
+	.nsleep(vcc),
+	.o(\count[0]~input_o ));
+// synopsys translate_off
+defparam \count[0]~input .bus_hold = "false";
+defparam \count[0]~input .listen_to_nsleep_signal = "false";
+defparam \count[0]~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X26_Y36_N4
+fiftyfivenm_lcell_comb \count_up~0 (
+// Equation(s):
+// \count_up~0_combout  = (\count[1]~input_o ) # ((\count[2]~input_o ) # (\count[0]~input_o ))
+
+	.dataa(gnd),
+	.datab(\count[1]~input_o ),
+	.datac(\count[2]~input_o ),
+	.datad(\count[0]~input_o ),
+	.cin(gnd),
+	.combout(\count_up~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \count_up~0 .lut_mask = 16'hFFFC;
+defparam \count_up~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X26_Y39_N1
 fiftyfivenm_io_ibuf \enable~input (
 	.i(enable),
 	.ibar(gnd),
@@ -171,24 +188,7 @@ defparam \enable~input .listen_to_nsleep_signal = "false";
 defparam \enable~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: LCCOMB_X30_Y38_N24
-fiftyfivenm_lcell_comb \count_up~0 (
-// Equation(s):
-// \count_up~0_combout  = (!\count[1]~input_o  & (!\count[2]~input_o  & \enable~input_o ))
-
-	.dataa(\count[1]~input_o ),
-	.datab(gnd),
-	.datac(\count[2]~input_o ),
-	.datad(\enable~input_o ),
-	.cin(gnd),
-	.combout(\count_up~0_combout ),
-	.cout());
-// synopsys translate_off
-defparam \count_up~0 .lut_mask = 16'h0500;
-defparam \count_up~0 .sum_lutc_input = "datac";
-// synopsys translate_on
-
-// Location: IOIBUF_X31_Y39_N29
+// Location: IOIBUF_X26_Y39_N8
 fiftyfivenm_io_ibuf \count[3]~input (
 	.i(count[3]),
 	.ibar(gnd),
@@ -200,24 +200,24 @@ defparam \count[3]~input .listen_to_nsleep_signal = "false";
 defparam \count[3]~input .simulate_z_as = "z";
 // synopsys translate_on
 
-// Location: LCCOMB_X31_Y38_N24
+// Location: LCCOMB_X25_Y36_N28
 fiftyfivenm_lcell_comb \count_up~1 (
 // Equation(s):
-// \count_up~1_combout  = (\count[0]~input_o  & ((\count_up~reg0_q ) # ((\count_up~0_combout  & !\count[3]~input_o )))) # (!\count[0]~input_o  & (\count_up~reg0_q  & ((!\count[3]~input_o ) # (!\count_up~0_combout ))))
+// \count_up~1_combout  = (\count_up~0_combout  & (\count_up~reg0_q  & ((!\count[3]~input_o ) # (!\enable~input_o )))) # (!\count_up~0_combout  & ((\count_up~reg0_q ) # ((\enable~input_o  & !\count[3]~input_o ))))
 
-	.dataa(\count[0]~input_o ),
-	.datab(\count_up~0_combout ),
+	.dataa(\count_up~0_combout ),
+	.datab(\enable~input_o ),
 	.datac(\count_up~reg0_q ),
 	.datad(\count[3]~input_o ),
 	.cin(gnd),
 	.combout(\count_up~1_combout ),
 	.cout());
 // synopsys translate_off
-defparam \count_up~1 .lut_mask = 16'hB0F8;
+defparam \count_up~1 .lut_mask = 16'h70F4;
 defparam \count_up~1 .sum_lutc_input = "datac";
 // synopsys translate_on
 
-// Location: FF_X31_Y38_N25
+// Location: FF_X25_Y36_N29
 dffeas \count_up~reg0 (
 	.clk(\clk~input_o ),
 	.d(\count_up~1_combout ),
