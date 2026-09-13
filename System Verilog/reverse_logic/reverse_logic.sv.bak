@@ -1,0 +1,9 @@
+module reverse_logic
+(
+	input logic clk,
+	input logic count,
+	output logic count up
+);
+
+
+endmodule
