@@ -7,10 +7,10 @@ module rate_control
 );
 
 	/*
-		S0 = 50 MHz
-		S1 = 25 MHz
-		S2 = 12.5 MHz
-		S3 = 6.25 MHz
+		S0 = 50 Hz
+		S1 = 25 Hz
+		S2 = 12.5 Hz
+		S3 = 6.25 Hz
 	*/
 	
 	parameter S0 = 2'b00, S1 = 2'b01, S2 = 2'b10, S3 = 2'b11;

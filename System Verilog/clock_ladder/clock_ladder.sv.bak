@@ -1,0 +1,9 @@
+module clock_ladder
+(
+	input logic clk,
+	input logic enable
+	output logic new_clk
+);
+
+
+endmodule
