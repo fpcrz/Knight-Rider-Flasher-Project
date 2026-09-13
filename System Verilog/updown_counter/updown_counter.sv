@@ -1,7 +1,7 @@
 module updown_counter
 (
 	input logic clk,
-	input logic enable,
+	input logic rate_mux_sig,
 	input logic count_up,
 	output logic [3:0] count = 4'd0
 
@@ -9,7 +9,7 @@ module updown_counter
 	
 	
 	always_ff @(posedge clk)begin
-		if(enable)begin
+		if(rate_mux_sig)begin
 			if(count_up)begin
 				count <= count + 4'd1;
 			end

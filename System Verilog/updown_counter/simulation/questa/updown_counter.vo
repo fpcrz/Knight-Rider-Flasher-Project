@@ -17,7 +17,7 @@
 // PROGRAM "Quartus Prime"
 // VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
 
-// DATE "09/13/2026 14:22:44"
+// DATE "09/13/2026 16:05:12"
 
 // 
 // Device: Altera 10M50DAF484C7G Package FBGA484
@@ -31,11 +31,11 @@
 
 module updown_counter (
 	clk,
-	enable,
+	rate_mux_sig,
 	count_up,
 	count);
 input 	clk;
-input 	enable;
+input 	rate_mux_sig;
 input 	count_up;
 output 	[3:0] count;
 
@@ -44,7 +44,7 @@ output 	[3:0] count;
 // count[1]	=>  Location: PIN_W5,	 I/O Standard: 2.5 V,	 Current Strength: Default
 // count[2]	=>  Location: PIN_V5,	 I/O Standard: 2.5 V,	 Current Strength: Default
 // count[3]	=>  Location: PIN_V4,	 I/O Standard: 2.5 V,	 Current Strength: Default
-// enable	=>  Location: PIN_U6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// rate_mux_sig	=>  Location: PIN_U6,	 I/O Standard: 2.5 V,	 Current Strength: Default
 // clk	=>  Location: PIN_M8,	 I/O Standard: 2.5 V,	 Current Strength: Default
 // count_up	=>  Location: PIN_Y1,	 I/O Standard: 2.5 V,	 Current Strength: Default
 
@@ -70,7 +70,7 @@ wire \count[2]~output_o ;
 wire \count[3]~output_o ;
 wire \clk~input_o ;
 wire \clk~inputclkctrl_outclk ;
-wire \enable~input_o ;
+wire \rate_mux_sig~input_o ;
 wire \count[0]~3_combout ;
 wire \count[0]~reg0_q ;
 wire \count_up~input_o ;
@@ -185,26 +185,26 @@ defparam \clk~inputclkctrl .ena_register_mode = "none";
 // synopsys translate_on
 
 // Location: IOIBUF_X16_Y0_N8
-fiftyfivenm_io_ibuf \enable~input (
-	.i(enable),
+fiftyfivenm_io_ibuf \rate_mux_sig~input (
+	.i(rate_mux_sig),
 	.ibar(gnd),
 	.nsleep(vcc),
-	.o(\enable~input_o ));
+	.o(\rate_mux_sig~input_o ));
 // synopsys translate_off
-defparam \enable~input .bus_hold = "false";
-defparam \enable~input .listen_to_nsleep_signal = "false";
-defparam \enable~input .simulate_z_as = "z";
+defparam \rate_mux_sig~input .bus_hold = "false";
+defparam \rate_mux_sig~input .listen_to_nsleep_signal = "false";
+defparam \rate_mux_sig~input .simulate_z_as = "z";
 // synopsys translate_on
 
 // Location: LCCOMB_X16_Y1_N12
 fiftyfivenm_lcell_comb \count[0]~3 (
 // Equation(s):
-// \count[0]~3_combout  = \count[0]~reg0_q  $ (\enable~input_o )
+// \count[0]~3_combout  = \count[0]~reg0_q  $ (\rate_mux_sig~input_o )
 
 	.dataa(gnd),
 	.datab(gnd),
 	.datac(\count[0]~reg0_q ),
-	.datad(\enable~input_o ),
+	.datad(\rate_mux_sig~input_o ),
 	.cin(gnd),
 	.combout(\count[0]~3_combout ),
 	.cout());
@@ -289,7 +289,7 @@ dffeas \count[1]~reg0 (
 	.aload(gnd),
 	.sclr(gnd),
 	.sload(gnd),
-	.ena(\enable~input_o ),
+	.ena(\rate_mux_sig~input_o ),
 	.devclrn(devclrn),
 	.devpor(devpor),
 	.q(\count[1]~reg0_q ),
@@ -326,7 +326,7 @@ dffeas \count[2]~reg0 (
 	.aload(gnd),
 	.sclr(gnd),
 	.sload(gnd),
-	.ena(\enable~input_o ),
+	.ena(\rate_mux_sig~input_o ),
 	.devclrn(devclrn),
 	.devpor(devpor),
 	.q(\count[2]~reg0_q ),
@@ -362,7 +362,7 @@ dffeas \count[3]~reg0 (
 	.aload(gnd),
 	.sclr(gnd),
 	.sload(gnd),
-	.ena(\enable~input_o ),
+	.ena(\rate_mux_sig~input_o ),
 	.devclrn(devclrn),
 	.devpor(devpor),
 	.q(\count[3]~reg0_q ),
