@@ -54,15 +54,6 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/binary2ten/binary2ten.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/binary2seven.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/reverse_logic/reverse_logic.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/updown_counter/updown_counter.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/rate_control/rate_control.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/rate_mux/rate_mux.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/clock_ladder/clock_ladder.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/onoff_toggle/onoff_toggle.sv"
-set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/KnightRiderFlasher.sv"
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
@@ -88,4 +79,13 @@ set_location_assignment PIN_C17 -to HEX0[6]
 set_location_assignment PIN_A7 -to key1
 set_location_assignment PIN_AB5 -to key2
 set_location_assignment PIN_P11 -to clk
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/updown_counter.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/reverse_logic.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/rate_mux.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/rate_control.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/onoff_toggle.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/clock_ladder.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/binary2ten.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/binary2seven.sv"
+set_global_assignment -name SYSTEMVERILOG_FILE "../System Verilog/KnightRiderFlasher.sv"
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
