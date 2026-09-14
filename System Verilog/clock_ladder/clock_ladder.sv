@@ -10,7 +10,7 @@ module clock_ladder
 
 	/*
 		Target full period threshold for each frequency = (50MHz / Target Frequency) - 1
-			Ex: (50,000,000 / 50) / 2 - 1 = 999,999
+			Ex: (50,000,000 / 50) - 1 = 999,999
 			2^20 = 1,048,576
 			Required bits for 50Hz = 20
 			
